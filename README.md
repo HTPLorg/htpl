@@ -1,137 +1,77 @@
-# HTPL — Hyper Text Programming Language
+# HTPL v1.2.0: Hyper Text Programming Language
 
-HTPL is a full-stack language in HTML format. One `.htpl` file holds
-the page, the logic and the server: HTML + CSS + JavaScript +
-TypeScript + Python + Node.js infrastructure, in one file.
+HTPL is a real language in HTML format, with tags for structure and
+control, expressions in attributes and `{{}}` interpolation. It ships
+a TypeScript runtime, a Rust runtime and a WASM Playground runtime.
 
-```html
-<htpl>
-  <print>Hello, World!</print>
-</htpl>
-```
-
-Two runtimes, one language: an interpreter in TypeScript
-(`htpl run` on Node, `htpl build` emits HTML + CSS + JS for the
-browser) and a Rust port that produces the same output. The Rust
-runtime also compiles to WebAssembly, so the Playground runs code
-in the browser with no server at all.
-
-There is no garbage collector. Memory works like Rust: ownership,
-move, borrow, drop. `number`, `bool` and `null` are copied;
-`string`, `array` and `object` move; `&x` and `&mut x` borrow.
-
-## Status — v1.0.0
-
-HTPL is at v1.0.0 (2026-11-23). The language is done and verified:
-
-- Full test suite: 41 files, 649 assertions, in both runtimes
-- Conformance suite: 154 cases, all green across TypeScript, Rust and WASM
-- Language server harness: 58/58
-
-What v1.0.0 includes:
-
-- **Standard library** — 74 callable names (69 distinct behaviours): strings, math, time, collections,
-  regex, hashes, seeded random, `load_dotenv`
-- **Gadgets** — 13 packages (`ansi`, `greet`, `words`, `hello`,
-  `http-client`, `cli`, `config`, `markdown`, `csv`, `crypto`, `time`,
-  `html-forms`, `test-utils`), signed with Ed25519, with semver
-  ranges, a lockfile and `htpl pm audit`
-- **Halo** — the HTPL UI system: 310 utility classes plus 16
-  components (button, card, input, table, tabs, dialog, …), one
-  theme, dark/light, no JavaScript
-- **Async/await** — `<func async="true">` and `<await>`; no Promise
-  type; borrows do not survive an await
-- **GUI framework** — `<component>` + `<use>`, `<slot />`,
-  page-level `<state>` / `<set-state>`, `<stack>` / `<row>` / `<grid>`
-- **Native apps** — `htpl app build` packages an app as a native
-  app; Linux builds today, macOS / Windows / Android / iOS do not
-  yet
-- **Tooling** — `htpl fmt` (byte-identical in both runtimes),
-  `htpl test`, `htpl repl`, `htpl eval`, a language server and a
-  VS Code extension, and a Playground IDE that shares multi-file
-  projects as a link
-- **Animations** — `<blur-text>`, `<fade-in>`, `<click-spark>`,
-  `<glare-hover>`, hand-built, no packages
-
-## The source code is not public yet
-
-This repository holds **no source code**. HTPL is not open-sourced
-yet. This repo is the public home of the project: this README, the
-license, and the issue templates. Do not expect to find an
-interpreter, a compiler, or a binary here.
+Maintainer: Harshvardhan Chopra (@hvcrealm)
+Copyright (c) 2026 Harshvardhan Chopra (@hvcrealm)
+Licence: MITNC-1.0 (MIT + NO CLAUDE License), source-available, not OSI
+Open Source. Copies already released under MIT remain MIT.
+Third-party notices are in `THIRD-PARTY-NOTICES.md`.
 
 ## Install
 
-There is no working download yet. Saying that plainly:
-
-- **Standalone installer** — exists, but its default download URL is
-  not live, so no binary download works today. Until a release is
-  published, the installer will fail with "download failed".
-- **npm** — not published. The bare name `htpl` is taken on npm by
-  an unrelated placeholder; a scoped rename (for example
-  `@hvcrealm/htpl`) is still undecided.
-- **crates.io** — not published.
-- **VS Code Marketplace** — not published.
-
-When a channel goes live, this section will say so, with the exact
-command.
-
-## Quickstart
-
-Once HTPL is installed, save this as `hello.htpl`:
-
-```html
-<htpl>
-  <print>Hello, World!</print>
-</htpl>
-```
+HTPL v1.2.0 is standalone. SQLite is bundled inside the main Rust CLI
+binary on Linux, macOS and Windows. No Python, Node.js, Rust or
+separate SQLite installation is needed to run HTPL programs,
+including SQLite programs.
 
 ```sh
-htpl run hello.htpl        # run it
-htpl build hello.htpl      # emit hello.html for the browser
-htpl --version             # prints: htpl 1.0.0
+curl -fsSL https://htpl.hvcrealm.com/install | sh
+htpl --version
 ```
 
-Other commands: `htpl check`, `htpl fmt`, `htpl test`, `htpl repl`,
-`htpl eval "<code>"`, `htpl pm`, `htpl app build`, `htpl lsp`.
+Supported release assets are Linux x86_64, macOS arm64 and Windows
+x86_64. There is no Linux aarch64 or macOS x86_64 asset in this
+release; the installer refuses those platforms honestly.
+
+The installer itself needs curl or wget, a SHA-256 checksum tool and
+unzip. On Windows, `install.sh` runs under Git Bash. The optional
+TypeScript dist needs Node.js 20+, and its SQLite builtins need Node
+with `node:sqlite` (22.13+ or 23.4+). Native GUI apps need the
+platform webview runtime: WebView2 on Windows, WebKitGTK on Linux and
+WKWebView on macOS.
+
+Manual downloads are on the
+[HTPL v1.2.0 release page](https://github.com/HTPLorg/htpl/releases/tag/v1.2.0).
+
+## What is in 1.2.0
+
+The fifteen-phase expansion, as sound tested subsets with honest
+limits: type system with pattern matching; closures and intent
+arguments; Fortran arrays; Pascal data structures; Rattle contracts
+and `htpl prove`; deterministic cooperative parallelism; HTPL
+Chronicle consequence-aware futures with evidence and consent gates;
+Future Layer effects, budgets, ask-human, sync state and
+accessibility contracts; quantum circuits with ownership-enforced
+no-cloning, statevector and noise simulation and OpenQASM; bio and
+medical computing for research and education only; physics with
+dimensional quantities and uncertainty; metaphysics with epistemic
+status distinct from measured physics; Halo UI with 98 components;
+LSP, formatter, debugger trace mode, profiler and coverage in both
+CLIs.
+
+375 callable builtins are verified identical in both runtimes. The
+public-surface inventory documents 377 builtin names, 74 tags, 19 CLI
+commands, 82 gadget functions and 98 Halo components.
 
 ## Links
 
-- **Website** — https://htpl.hvcrealm.com — **live**.
-- **Registry** — https://registry.htpl.hvcrealm.com — the static
-  registry index. It is index-only and **empty until the first
-  sync**; no gadgets are listed there yet.
-- **Registry dashboard** — https://app.registry.htpl.hvcrealm.com —
-  **live**. This is where gadget publishers register.
-- **Playground** — on the website; runs code in the browser via
-  WebAssembly, no install needed.
+- Website and documentation: https://htpl.hvcrealm.com/
+- Registry: https://registry.htpl.hvcrealm.com/
+- Registry dashboard: https://app.registry.htpl.hvcrealm.com/
+- Halo UI documentation: https://haloui.pages.dev/
+- Releases: https://github.com/HTPLorg/htpl/releases
 
 ## Known limits
 
-- No real-browser or real-VS-Code verification yet (harness-tested
-  only); the Playground share link and format-on-save still need a
-  human check.
-- `crypto`'s `random_token` is not cryptographically secure. Do not
-  use it for secrets or tokens.
-- Three small runtime divergences remain at the edges (`int()` of a
-  digit string too large for i64, very large regex quantifier
-  counts, `a{2}{3}`); ordinary programs never hit them.
-- NaN / Infinity storage in Rust uses an internal sentinel encoding;
-  a user string deliberately constructed to match it would be
-  misread. A proper fix is post-1.0 work.
-- The sandbox restricts evaluated code only; top-level code keeps
-  full power by design, and granted permissions can still be
-  misused.
-
-## Issues
-
-Bug reports and feature requests go through this repo's issue
-templates. The source is not public, so a bug report cannot link
-to the failing code — paste the `.htpl` snippet inline instead,
-with the HTPL version, the runtime, and the exact error.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-Copyright (c) 2026 Dr. Harsh Vardhan Chopra.
+- Registry: only hello 0.1.0 is live. greet 0.1.0 registration is the
+  first step before `htpl pm install hello` can work end to end.
+- Android and iOS are skeletons, not built apps.
+- Quantum hardware, npm, crates.io and VS Code Marketplace publishing
+  are not live in this release.
+- Bio and medical computing is research and education only, not
+  diagnosis, prescribing or treatment.
+- Quantum simulation output is never hardware output. No quantum
+  hardware provider is live in this release.

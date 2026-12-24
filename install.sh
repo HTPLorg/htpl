@@ -1,7 +1,10 @@
 #!/bin/sh
-# install.sh — standalone installer for HTPL (Hyper Text Programming Language).
+# HTPL is licensed under MITNC-1.0 (MIT + NO CLAUDE License).
+# Copyright (c) 2026 Harshvardhan Chopra (@hvcrealm)
+# Maintainer: Harshvardhan Chopra (@hvcrealm)
+# install.sh - standalone installer for HTPL (Hyper Text Programming Language).
 #
-# ONE script for Linux, macOS and Windows — OpenCode-style:
+# ONE script for Linux, macOS and Windows - OpenCode-style:
 #
 #   curl -fsSL https://htpl.hvcrealm.com/install | sh
 #   # Alternate (same script, straight from the repo):
@@ -11,7 +14,7 @@
 #   sh install.sh --prefix /usr/local/bin     # needs write access there (e.g. sudo)
 #
 # Windows runs it under Git Bash (uname reports MINGW64 / MSYS / CYGWIN);
-# the binary installed is htpl.exe, into ~/.local/bin — which under Git
+# the binary installed is htpl.exe, into ~/.local/bin - which under Git
 # Bash is %USERPROFILE%\.local\bin. Add that folder to your Windows user
 # PATH (see the note printed at the end of a Windows install) and open a
 # new terminal, then run: htpl --version
@@ -20,7 +23,7 @@
 # (override with --prefix / --install-dir, or INSTALL_DIR).
 #
 # The release: v1.2.0 on GitHub (HTPLorg/htpl). The release tag is
-# 1.2.0 and the binary inside it prints `htpl 1.2.0` — tag and binary
+# 1.2.0 and the binary inside it prints `htpl 1.2.0` - tag and binary
 # agree from this release on (v1.1.0's binary printed 1.0.0; that
 # mismatch is history, not the state of this release).
 #
@@ -40,7 +43,7 @@
 #   htpl-linux-x86_64.zip     Linux x86_64, contains `htpl`
 #   htpl-macos-arm64.zip      macOS arm64 (Apple Silicon), contains `htpl`
 #   htpl-windows-x86_64.zip   Windows x86_64, contains `htpl.exe`
-# No linux-aarch64 and no macOS-x86_64 asset exists — those platforms
+# No linux-aarch64 and no macOS-x86_64 asset exists - those platforms
 # fail honestly, naming the missing asset, instead of installing the
 # wrong thing.
 #
@@ -91,7 +94,7 @@ Environment variables:
 
 The installer downloads the zip for your platform, verifies its SHA-256
 checksum (embedded for v1.2.0 and v1.1.0, or from SHA256SUMS when the
-base URL publishes one — the v1.2.0 release publishes SHA256SUMS),
+base URL publishes one - the v1.2.0 release publishes SHA256SUMS),
 extracts the binary and installs it as
 <install-dir>/htpl (htpl.exe on Windows). A checksum mismatch or an
 unreachable base aborts with a non-zero exit and installs nothing.
@@ -139,8 +142,8 @@ case "$OS_ID-$ARCH_ID" in
     linux-x86_64)   ASSET="htpl-linux-x86_64.zip";   INNER="htpl";     BIN="htpl" ;;
     darwin-aarch64) ASSET="htpl-macos-arm64.zip";    INNER="htpl";     BIN="htpl" ;;
     windows-x86_64) ASSET="htpl-windows-x86_64.zip"; INNER="htpl.exe"; BIN="htpl.exe" ;;
-    linux-aarch64)   die "no release asset for Linux aarch64 (htpl-linux-aarch64.zip does not exist in v$VERSION) — build from source, or use an x86_64 machine" ;;
-    darwin-x86_64)   die "no release asset for macOS x86_64 (htpl-macos-x86_64.zip does not exist in v$VERSION) — the macOS build is arm64 (Apple Silicon) only" ;;
+    linux-aarch64)   die "no release asset for Linux aarch64 (htpl-linux-aarch64.zip does not exist in v$VERSION) - build from source, or use an x86_64 machine" ;;
+    darwin-x86_64)   die "no release asset for macOS x86_64 (htpl-macos-x86_64.zip does not exist in v$VERSION) - the macOS build is arm64 (Apple Silicon) only" ;;
     windows-aarch64) die "no release asset for Windows arm64 (htpl-windows-arm64.zip does not exist in v$VERSION)" ;;
     *) die "unsupported platform: $OS_ID-$ARCH_ID (no release asset in v$VERSION)" ;;
 esac
@@ -149,7 +152,7 @@ DEST="$INSTALL_DIR/$BIN"
 
 if [ "$DRY_RUN" -eq 1 ]; then
     cat <<EOF
-HTPL installer (dry run — nothing will be downloaded or installed)
+HTPL installer (dry run - nothing will be downloaded or installed)
   OS / arch:      $OS / $ARCH
   platform:       $OS_ID-$ARCH_ID
   version:        $VERSION
@@ -190,9 +193,9 @@ embedded_sha256() {
     # $1 = asset name. Returns the embedded SHA-256 for the asset at
     # $VERSION, or "" when no embedded hash covers that version.
     case "$VERSION:$1" in
-        1.2.0:htpl-linux-x86_64.zip)   printf '%s' "896a6853c929713876cdba5b35fce9319f1f4a5e501b394341cb77ff7cbee0ed" ;;
-        1.2.0:htpl-macos-arm64.zip)    printf '%s' "906c883b09cacfe95db106f0949468b5c71fe1ef450d6b2cf67e137fc219844f" ;;
-        1.2.0:htpl-windows-x86_64.zip) printf '%s' "fd1d6b70b931dd534f656b321e537e5783c991d6d42f9718d856642e692242b4" ;;
+        1.2.0:htpl-linux-x86_64.zip)   printf '%s' "9774ea2f91ac8542356cf31792da3116b77986dbea2018d5580a0b5eb879b555" ;;
+        1.2.0:htpl-macos-arm64.zip)    printf '%s' "5f07efc5048e461b9279403bce12d937cb3a7d225f894b7734414fa1d4b9e3f5" ;;
+        1.2.0:htpl-windows-x86_64.zip) printf '%s' "0a13e66de16b57c8050af8e4857e194d5f88e36362074ac3048553b0692a1bc0" ;;
         1.1.0:htpl-linux-x86_64.zip)   printf '%s' "d8345e0e75f149cf557c71ed4b760cb9d195931b34c5e4e214156ebc97a36ae2" ;;
         1.1.0:htpl-macos-arm64.zip)    printf '%s' "53f79d4a8911150375f375c1ca8ac2d4149e18ad6b7888f52ec5409b32b1dcbc" ;;
         1.1.0:htpl-windows-x86_64.zip) printf '%s' "20dcdd62fbbfc3909e89a7e3cb6185635c90572818ee1a25d2bdc2f34a4e360b" ;;
@@ -229,7 +232,7 @@ download() {
 
 say "downloading $ASSET (HTPL $VERSION, $OS_ID-$ARCH_ID) from $BASE ..."
 if ! download "$BASE/$ASSET" "$ZIP_PATH"; then
-    die "download failed: could not fetch $BASE/$ASSET — check that version $VERSION is published there and that your platform has an asset (Linux x86_64, macOS arm64, Windows x86_64 only)"
+    die "download failed: could not fetch $BASE/$ASSET - check that version $VERSION is published there and that your platform has an asset (Linux x86_64, macOS arm64, Windows x86_64 only)"
 fi
 
 # --- checksum verification --------------------------------------------------
@@ -248,12 +251,12 @@ if [ -z "$EXPECTED" ]; then
 fi
 if [ -z "$EXPECTED" ]; then
     rm -f "$ZIP_PATH"
-    die "checksum verification failed: no checksum available for $ASSET — the embedded checksums cover v1.2.0 and v1.1.0 only; to install another version, point HTPL_INSTALL_BASE at a mirror that publishes SHA256SUMS"
+    die "checksum verification failed: no checksum available for $ASSET - the embedded checksums cover v1.2.0 and v1.1.0 only; to install another version, point HTPL_INSTALL_BASE at a mirror that publishes SHA256SUMS"
 fi
 ACTUAL="$($HASHER "$ZIP_PATH" | awk '{ print $1 }')"
 if [ "$ACTUAL" != "$EXPECTED" ]; then
     rm -f "$ZIP_PATH"
-    die "checksum mismatch for $ASSET: expected $EXPECTED, got $ACTUAL — refusing to install (bad download deleted). If you are installing a version other than v1.2.0 or v1.1.0, point HTPL_INSTALL_BASE at a mirror that publishes SHA256SUMS"
+    die "checksum mismatch for $ASSET: expected $EXPECTED, got $ACTUAL - refusing to install (bad download deleted). If you are installing a version other than v1.2.0 or v1.1.0, point HTPL_INSTALL_BASE at a mirror that publishes SHA256SUMS"
 fi
 say "checksum OK ($ASSET matches $SUMS_SOURCE)"
 
@@ -261,7 +264,7 @@ say "checksum OK ($ASSET matches $SUMS_SOURCE)"
 EXTRACT_DIR="$TMPDIR_WORK/extract"
 mkdir -p "$EXTRACT_DIR" || die "cannot create work directory $EXTRACT_DIR"
 if ! unzip -o -q "$ZIP_PATH" "$INNER" -d "$EXTRACT_DIR"; then
-    die "could not extract $INNER from $ASSET — the download may be corrupt (checksum passed, so please report this as a bug)"
+    die "could not extract $INNER from $ASSET - the download may be corrupt (checksum passed, so please report this as a bug)"
 fi
 [ -f "$EXTRACT_DIR/$INNER" ] || die "extraction failed: $INNER not found inside $ASSET"
 
@@ -286,9 +289,9 @@ case ":$PATH:" in
             else
                 WIN_DIR="$INSTALL_DIR (under %USERPROFILE%)"
             fi
-            say "note: $INSTALL_DIR is not on your PATH — in Windows, add $WIN_DIR to your user PATH (Settings > System > About > Advanced system settings > Environment Variables), then open a new terminal and run: htpl --version"
+            say "note: $INSTALL_DIR is not on your PATH - in Windows, add $WIN_DIR to your user PATH (Settings > System > About > Advanced system settings > Environment Variables), then open a new terminal and run: htpl --version"
         else
-            say "note: $INSTALL_DIR is not on your PATH — add it with: export PATH=\"\$PATH:$INSTALL_DIR\""
+            say "note: $INSTALL_DIR is not on your PATH - add it with: export PATH=\"\$PATH:$INSTALL_DIR\""
         fi
         ;;
 esac
