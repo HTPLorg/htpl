@@ -142,7 +142,7 @@ case "$OS_ID-$ARCH_ID" in
     linux-x86_64)   ASSET="htpl-linux-x86_64.zip";   INNER="htpl";     BIN="htpl" ;;
     darwin-aarch64) ASSET="htpl-macos-arm64.zip";    INNER="htpl";     BIN="htpl" ;;
     windows-x86_64) ASSET="htpl-windows-x86_64.zip"; INNER="htpl.exe"; BIN="htpl.exe" ;;
-    linux-aarch64)   die "no release asset for Linux aarch64 (htpl-linux-aarch64.zip does not exist in v$VERSION) - build from source, or use an x86_64 machine" ;;
+    linux-aarch64)   die "no release asset for Linux aarch64 (htpl-linux-aarch64.zip does not exist in v$VERSION) - use an x86_64 machine" ;;
     darwin-x86_64)   die "no release asset for macOS x86_64 (htpl-macos-x86_64.zip does not exist in v$VERSION) - the macOS build is arm64 (Apple Silicon) only" ;;
     windows-aarch64) die "no release asset for Windows arm64 (htpl-windows-arm64.zip does not exist in v$VERSION)" ;;
     *) die "unsupported platform: $OS_ID-$ARCH_ID (no release asset in v$VERSION)" ;;
