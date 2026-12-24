@@ -1,91 +1,105 @@
-# HTPL v1.2.0: Hyper Text Programming Language
+# HTPL
 
-HTPL is a real language in HTML format, with tags for structure and
-control, expressions in attributes and `{{}}` interpolation. It ships
-a TypeScript runtime, a Rust runtime and a WASM Playground runtime.
+## Hyper Text Programming Language
 
-Maintainer: Harshvardhan Chopra (@hvcrealm)
-Copyright (c) 2026 Harshvardhan Chopra (@hvcrealm)
-Licence: MITNC-1.0 (MIT + NO CLAUDE License), source-available, not OSI
-Open Source. Copies already released under MIT remain MIT.
-Third-party notices are in `THIRD-PARTY-NOTICES.md`.
+**Write real programs in HTML format.**
 
-## Install
+HTPL is a full-stack programming language for people who already think in HTML. Structure, logic, interface, server routes and data can live in one readable `.htpl` file. Tags provide structure and control, attributes hold expressions, and `{{ }}` interpolation connects values to the page.
 
-HTPL v1.2.0 is standalone. SQLite is bundled inside the main Rust CLI
-binary on Linux, macOS and Windows. No Python, Node.js, Rust or
-separate SQLite installation is needed to run HTPL programs,
-including SQLite programs.
+Build command-line tools, websites, APIs, desktop apps, data workflows and scientific programs without first assembling a large toolchain. HTPL ships as one standalone binary with SQLite built in.
 
-Windows PowerShell:
+[Website and documentation](https://htpl.hvcrealm.com/) · [Try the Playground](https://htpl.hvcrealm.com/#playground) · [Download HTPL](https://github.com/HTPLorg/htpl/releases/latest) · [Gadget Registry](https://registry.htpl.hvcrealm.com/) · [Halo UI](https://haloui.pages.dev/)
+
+## A first taste
+
+```html
+<htpl>
+  <var name="name" type="string">World</var>
+
+  <h1>Hello, {{name}}</h1>
+  <p>The page and the API below live in the same file.</p>
+
+  <server port="3000">
+    <route path="/api/hello" method="GET">
+      <return value="{message: 'Hello, ' + name}" />
+    </route>
+  </server>
+</htpl>
+```
+
+Save it as `hello.htpl`, then run:
+
+```sh
+htpl run hello.htpl
+```
+
+## Install HTPL
+
+### Windows
+
+Open PowerShell and run:
 
 ```powershell
 irm https://htpl.hvcrealm.com/install.ps1 | iex
 htpl --version
 ```
 
-Linux and macOS:
+No administrator rights are required.
+
+### Linux and macOS
 
 ```sh
 curl -fsSL https://htpl.hvcrealm.com/install | sh
 htpl --version
 ```
 
-Supported release assets are Linux x86_64, macOS arm64 and Windows
-x86_64. There is no Linux aarch64 or macOS x86_64 asset in this
-release; the installer refuses those platforms honestly.
+The main HTPL binary is standalone. SQLite is bundled inside it, so Python, Node.js, Rust and a separate SQLite installation are not required to run HTPL programs.
 
-Windows uses the native PowerShell installer, with no administrator
-rights required. It installs to `%USERPROFILE%\.local\bin`, adds
-that folder to the user PATH when missing, verifies the SHA-256 and
-the installed version, and asks you to open a new terminal. Git Bash
-users may still run `install.sh` as an alternative. The Linux and
-macOS installer needs curl or wget, a SHA-256 checksum tool and
-unzip. The optional
-TypeScript dist needs Node.js 20+, and its SQLite builtins need Node
-with `node:sqlite` (22.13+ or 23.4+). Native GUI apps need the
-platform webview runtime: WebView2 on Windows, WebKitGTK on Linux and
-WKWebView on macOS.
+Manual downloads and checksums are available on the [releases page](https://github.com/HTPLorg/htpl/releases).
 
-Manual downloads are on the
-[HTPL v1.2.0 release page](https://github.com/HTPLorg/htpl/releases/tag/v1.2.0).
+## Why HTPL?
 
-## What is in 1.2.0
+- **HTML you can program.** Familiar markup becomes a real language with variables, functions, types, control flow, imports and ownership-aware memory.
+- **Full-stack in one file.** Build the interface and its API together, then grow into separate files and packages as the project grows.
+- **Ready when you are.** The standalone binary includes SQLite and a large standard library for files, JSON, HTTP, data, dates, cryptography and more.
+- **Beautiful interfaces with Halo.** Halo brings a complete HTPL-native UI system with components, utilities, motion and animated backgrounds.
+- **Packages called gadgets.** Discover and install reusable HTPL packages from the Gadget Registry.
+- **Tools included.** Use the formatter, language server, debugger, profiler, coverage tools, test runner and VS Code extension.
+- **Serious computing.** Work with typed data, scientific arrays, contracts and proof checks, physics quantities, quantum circuit simulation, and bioinformatics and medical research workflows.
+- **Ideas beyond ordinary control flow.** HTPL Chronicle lets a program explore possible futures, record evidence and consequences, and ask for consent before committing an action.
 
-The fifteen-phase expansion, as sound tested subsets with honest
-limits: type system with pattern matching; closures and intent
-arguments; Fortran arrays; Pascal data structures; Rattle contracts
-and `htpl prove`; deterministic cooperative parallelism; HTPL
-Chronicle consequence-aware futures with evidence and consent gates;
-Future Layer effects, budgets, ask-human, sync state and
-accessibility contracts; quantum circuits with ownership-enforced
-no-cloning, statevector and noise simulation and OpenQASM; bio and
-medical computing for research and education only; physics with
-dimensional quantities and uncertainty; metaphysics with epistemic
-status distinct from measured physics; Halo UI with 98 components;
-LSP, formatter, debugger trace mode, profiler and coverage in both
-CLIs.
+## Explore HTPL
 
-375 callable builtins are verified identical in both runtimes. The
-public-surface inventory documents 377 builtin names, 74 tags, 19 CLI
-commands, 82 gadget functions and 98 Halo components.
+- [Documentation](https://htpl.hvcrealm.com/)
+- [Playground](https://htpl.hvcrealm.com/#playground)
+- [Halo UI](https://haloui.pages.dev/)
+- [Gadget Registry](https://registry.htpl.hvcrealm.com/)
+- [Publish a gadget](https://app.registry.htpl.hvcrealm.com/)
+- [Releases](https://github.com/HTPLorg/htpl/releases)
 
-## Links
+## Current release
 
-- Website and documentation: https://htpl.hvcrealm.com/
-- Registry: https://registry.htpl.hvcrealm.com/
-- Registry dashboard: https://app.registry.htpl.hvcrealm.com/
-- Halo UI documentation: https://haloui.pages.dev/
-- Releases: https://github.com/HTPLorg/htpl/releases
+HTPL v1.2.0 is available for:
 
-## Known limits
+- Windows x86_64
+- Linux x86_64
+- macOS on Apple Silicon
 
-- Registry: only hello 0.1.0 is live. greet 0.1.0 registration is the
-  first step before `htpl pm install hello` can work end to end.
-- Android and iOS are skeletons, not built apps.
-- Quantum hardware, npm, crates.io and VS Code Marketplace publishing
-  are not live in this release.
-- Bio and medical computing is research and education only, not
-  diagnosis, prescribing or treatment.
-- Quantum simulation output is never hardware output. No quantum
-  hardware provider is live in this release.
+The release also includes offline documentation and the HTPL extension for VS Code.
+
+## Good to know
+
+- HTPL source code is not public yet. This repository is the public home for downloads, installers, release notes and project links.
+- The Gadget Registry is young and its catalogue is still growing.
+- Android and iOS support is in preview and is not yet a finished app-building route.
+- Quantum tools simulate circuits locally. They do not submit jobs to quantum hardware.
+- Bio and medical tools are for research and education. They are not for diagnosis, prescribing or treatment.
+- Native GUI apps use the platform webview: WebView2 on Windows, WebKitGTK on Linux and WKWebView on macOS.
+
+## Maintainer and licence
+
+HTPL is maintained by **Harshvardhan Chopra ([@hvcrealm](https://github.com/HVCrealm))**.
+
+Copyright (c) 2026 Harshvardhan Chopra (@hvcrealm)
+
+HTPL is licensed under **MITNC-1.0 (MIT + NO CLAUDE License)**. It is source-available, not OSI Open Source. Copies already released under MIT remain under MIT. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -2,28 +2,24 @@
 
 ## Reporting a security issue
 
-There is no private security contact for HTPL yet. Report security
-issues by opening an issue on this repository, using the bug report
-template and marking it clearly as a security issue in the title.
+Please report security issues by opening an issue in this repository and marking it clearly as a security issue in the title.
 
-Please note: **the HTPL source code is not public yet**, so a report
-cannot assume access to the source. Describe the issue in full —
-what you did, what you expected, what happened instead — and paste
-any `.htpl` code inline. Do not include credentials, tokens, or
-private data in the report.
+Include:
 
-## What counts
+- Your HTPL version and operating system
+- The smallest `.htpl` example that shows the problem
+- What you expected to happen
+- What happened instead
+- The exact error output, if there is one
 
-- Signature verification bypass (a gadget install that accepts a
-  bad or missing signature)
-- Sandbox escape (evaluated code reaching a capability it was not
-  granted)
-- A hole in the install-time capability scan
-- A crash, hang, or wrong output caused by crafted input
+Do not include passwords, tokens, private keys or personal data.
 
-## Scope
+## Examples of security issues
 
-HTPL v1.0.0. The registry dashboard and the static registry are
-part of the project; the Playground and website are not live yet,
-so reports about them should describe the built behaviour, not a
-live deployment.
+- A gadget install accepting a bad or missing signature
+- Code reaching a capability it was not granted
+- A bypass in install-time capability checks
+- A crash, hang or incorrect result caused by crafted input
+- Unsafe behaviour in the installer, registry or dashboard
+
+Thank you for helping keep HTPL users safe.

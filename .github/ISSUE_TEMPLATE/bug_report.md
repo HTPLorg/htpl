@@ -5,29 +5,24 @@ title: "[bug] "
 labels: bug
 ---
 
-## Note
-
-The HTPL source code is not public yet, so a bug report cannot link
-to the failing code. Paste the `.htpl` snippet inline below instead.
-
 ## HTPL version
 
-<!-- e.g. 1.0.0 — run `htpl --version` -->
+<!-- Run `htpl --version` and paste the result. -->
 
-## Runtime
+## Operating system
 
-<!-- TypeScript (Node) / Rust binary / WASM (Playground) -->
+<!-- Windows, Linux or macOS, including the version if you know it. -->
 
-## What happened
+## What happened?
 
-<!-- What you did, what you expected, what happened instead. -->
+<!-- What did you do, what did you expect, and what happened instead? -->
 
-## Code
+## Smallest example
 
 ```html
-<!-- Paste the smallest .htpl snippet that shows the problem. -->
+<!-- Paste the smallest .htpl example that shows the problem. -->
 ```
 
 ## Exact error
 
-<!-- Paste the full error output, including the file:line message. -->
+<!-- Paste the full error output, including the file and line if shown. -->

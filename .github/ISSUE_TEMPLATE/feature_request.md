@@ -5,26 +5,20 @@ title: "[feature] "
 labels: enhancement
 ---
 
-## Note
-
-The HTPL source code is not public yet. Feature requests are
-welcome — they are judged on the idea, not on a patch.
-
 ## What should HTPL do?
 
-<!-- Describe the feature in plain terms. -->
+<!-- Describe the feature in plain language. -->
 
 ## Example
 
 ```html
-<!-- If it helps, show what the feature would look like in .htpl. -->
+<!-- If it helps, show what the feature would look like in HTPL. -->
 ```
 
-## Why
+## Why would it help?
 
-<!-- What problem does this solve, and for whom? -->
+<!-- What problem does it solve, and who would use it? -->
 
 ## Alternatives
 
-<!-- Anything else you considered, including doing it with existing
-     tags, builtins, or gadgets. -->
+<!-- What have you tried or considered? -->
