@@ -17,6 +17,15 @@ binary on Linux, macOS and Windows. No Python, Node.js, Rust or
 separate SQLite installation is needed to run HTPL programs,
 including SQLite programs.
 
+Windows PowerShell:
+
+```powershell
+irm https://htpl.hvcrealm.com/install.ps1 | iex
+htpl --version
+```
+
+Linux and macOS:
+
 ```sh
 curl -fsSL https://htpl.hvcrealm.com/install | sh
 htpl --version
@@ -26,8 +35,13 @@ Supported release assets are Linux x86_64, macOS arm64 and Windows
 x86_64. There is no Linux aarch64 or macOS x86_64 asset in this
 release; the installer refuses those platforms honestly.
 
-The installer itself needs curl or wget, a SHA-256 checksum tool and
-unzip. On Windows, `install.sh` runs under Git Bash. The optional
+Windows uses the native PowerShell installer, with no administrator
+rights required. It installs to `%USERPROFILE%\.local\bin`, adds
+that folder to the user PATH when missing, verifies the SHA-256 and
+the installed version, and asks you to open a new terminal. Git Bash
+users may still run `install.sh` as an alternative. The Linux and
+macOS installer needs curl or wget, a SHA-256 checksum tool and
+unzip. The optional
 TypeScript dist needs Node.js 20+, and its SQLite builtins need Node
 with `node:sqlite` (22.13+ or 23.4+). Native GUI apps need the
 platform webview runtime: WebView2 on Windows, WebKitGTK on Linux and
