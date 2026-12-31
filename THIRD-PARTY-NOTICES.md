@@ -56,9 +56,9 @@ time where applicable):
 - typescript: Apache-2.0
 - vscode-languageclient: MIT
 
-## npm dependencies (registry-server, registry-sync)
+## npm dependencies (registry tooling)
 
-Development dependencies of the private registry tooling:
+Development dependencies of the registry tooling:
 
 - @cloudflare/workers-types: MIT OR Apache-2.0
 - typescript: Apache-2.0

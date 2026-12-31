@@ -4,7 +4,7 @@
 # Maintainer: Harshvardhan Chopra (@hvcrealm)
 # install.sh - standalone installer for HTPL (Hyper Text Programming Language).
 #
-# ONE script for Linux, macOS and Windows - OpenCode-style:
+# One script for Linux, macOS and Windows:
 #
 #   curl -fsSL https://htpl.hvcrealm.com/install | sh
 #   # Alternate (same script, straight from the repo):
